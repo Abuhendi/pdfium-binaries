@@ -21,7 +21,8 @@ mkdir -p "$BUILD"
   echo "pdf_enable_xfa = $ENABLE_V8"
   echo "treat_warnings_as_errors = false"
   echo "is_component_build = false"
-
+  echo "pdf_use_skia = true"
+  
   if [ "$ENABLE_V8" == "true" ]; then
     echo "v8_use_external_startup_data = false"
     echo "v8_enable_i18n_support = false"
