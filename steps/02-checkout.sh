@@ -8,6 +8,7 @@ CONFIG_ARGS=()
 if [ "$ENABLE_V8" == "false" ]; then
   CONFIG_ARGS+=(
      --custom-var "checkout_configuration=minimal"
+     --custom-var "checkout_skia=True"
   )
 fi
 
