@@ -22,6 +22,7 @@ mkdir -p "$BUILD"
   echo "treat_warnings_as_errors = false"
   echo "is_component_build = false"
   echo "pdf_use_skia = true"
+  echo "pdf_enable_fontations = true"
   
   if [ "$ENABLE_V8" == "true" ]; then
     echo "v8_use_external_startup_data = false"
