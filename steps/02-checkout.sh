@@ -4,7 +4,9 @@ PDFium_URL='https://pdfium.googlesource.com/pdfium.git'
 OS=${PDFium_TARGET_OS:?}
 ENABLE_V8=${PDFium_ENABLE_V8:-false}
 
-CONFIG_ARGS=()
+CONFIG_ARGS=(
+  --custom-var "checkout_rust=True"
+)
 
 # Clone
 gclient config --unmanaged "$PDFium_URL" "${CONFIG_ARGS[@]-}"
