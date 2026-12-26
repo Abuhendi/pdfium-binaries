@@ -24,7 +24,11 @@ mkdir -p "$BUILD"
   echo "pdf_use_skia = true"
   echo "enable_rust = true"
   echo "enable_rust_cxx = true"
+  
   echo "pdf_enable_fontations = true"
+  if [ "$OS" == "win" ]; then
+    echo "pdf_use_win32_gdi = true"
+  fi
   
   if [ "$ENABLE_V8" == "true" ]; then
     echo "v8_use_external_startup_data = false"
