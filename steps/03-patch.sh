@@ -66,6 +66,16 @@ case "$OS" in
     VERSION_CSV=${VERSION//./,}
     export YEAR VERSION VERSION_CSV
     envsubst < "$PATCHES/win/resources.rc" > "resources.rc"
+
+    python3 -c '
+with open("BUILD.gn", "r") as f:
+    content = f.read()
+target = "config(\"pdfium_public_config\") {\n  defines = ["
+replacement = "config(\"pdfium_public_config\") {\n  defines = [ \"PDFIUM_PRINT_TEXT_WITH_GDI\","
+assert target in content, "Could not find pdfium_public_config in BUILD.gn"
+with open("BUILD.gn", "w") as f:
+    f.write(content.replace(target, replacement, 1))
+'    
     ;;
 esac
 
